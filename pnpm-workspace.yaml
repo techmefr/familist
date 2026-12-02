@@ -3,3 +3,5 @@ allowBuilds:
   tesseract.js: false
 minimumReleaseAgeExclude:
   - driver.js@1.10.1
+overrides:
+  tar@<8.0.0: ">=8.0.0"
