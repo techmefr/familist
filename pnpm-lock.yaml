@@ -55,6 +55,9 @@ importers:
       '@capawesome-team/capacitor-android-foreground-service':
         specifier: ^8.1.0
         version: 8.1.0(@capacitor/core@8.6.3)
+      '@capgo/capacitor-social-login':
+        specifier: ^8.5.17
+        version: 8.7.13(@capacitor/core@8.6.3)
       '@capgo/capacitor-speech-recognition':
         specifier: ^8.6.0
         version: 8.6.0(@capacitor/core@8.6.3)
@@ -297,6 +300,11 @@ packages:
 
   '@capawesome-team/capacitor-android-foreground-service@8.1.0':
     resolution: {integrity: sha512-q1LaZQ5K2cu2IXjbabwssF+RpUBikLxkOHYS69ahXz6a1kIsr2jC4RU1bwAEBTopRz0ccgfai0dSSTdqbtEwhw==}
+    peerDependencies:
+      '@capacitor/core': '>=8.0.0'
+
+  '@capgo/capacitor-social-login@8.7.13':
+    resolution: {integrity: sha512-0feJa4ceCeJVkUOj6/ke3bfjeqyrg/eV6NrJd6foGO7kF6sV2q/M3yQPUoJZB1roK7rD+zrVIgey2qYHQp85hQ==}
     peerDependencies:
       '@capacitor/core': '>=8.0.0'
 
@@ -2028,6 +2036,11 @@ snapshots:
   '@capawesome-team/capacitor-android-foreground-service@8.1.0(@capacitor/core@8.6.3)':
     dependencies:
       '@capacitor/core': 8.6.3
+
+  '@capgo/capacitor-social-login@8.7.13(@capacitor/core@8.6.3)':
+    dependencies:
+      '@capacitor/core': 8.6.3
+      tslib: 2.9.1
 
   '@capgo/capacitor-speech-recognition@8.6.0(@capacitor/core@8.6.3)':
     dependencies:
