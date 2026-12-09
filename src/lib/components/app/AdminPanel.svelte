@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHeading from '$components/app/PageHeading.svelte';
 	import { supabase } from '$db/supabase';
 	import { session } from '$stores/session.svelte';
 	import { t, i18n } from '$i18n/index.svelte';
@@ -19,6 +20,10 @@
 		KeyRound,
 		LifeBuoy,
 		CircleDot,
+		CircleCheck,
+		CircleAlert,
+		Bug,
+		Lightbulb,
 		ExternalLink
 	} from '@lucide/svelte';
 	import EmptyState from '$components/app/EmptyState.svelte';
@@ -86,6 +91,43 @@
 	let privacyRequests = $state<PrivacyRequest[]>([]);
 	let accounts = $state<PendingAccount[]>([]);
 	let reports = $state<BugReport[]>([]);
+
+	/**
+	 * What is left to do comes first, what is done sinks to the bottom: the list is read to find work, and a
+	 * resolved report above an open one hides it. The order inside each group stays the arrival order.
+	 */
+	const sortedReports = $derived(
+		[...reports].sort((a, b) => Number(a.status === 'resolved') - Number(b.status === 'resolved'))
+	);
+
+	const STATUS_STYLE = {
+		open: {
+			icon: CircleAlert,
+			badge: 'border-[var(--fl-warning)] text-[var(--fl-warning)]',
+			card: 'border-s-[var(--fl-warning)]'
+		},
+		resolved: {
+			icon: CircleCheck,
+			badge: 'border-[var(--fl-success)] text-[var(--fl-success)]',
+			card: 'border-s-[var(--fl-success)] opacity-70'
+		}
+	} as const;
+
+	let zoomedScreenshot = $state<string | null>(null);
+	let screenshotDialog = $state<HTMLDialogElement | null>(null);
+
+	$effect(() => {
+		if (!screenshotDialog) return;
+
+		if (zoomedScreenshot && !screenshotDialog.open) screenshotDialog.showModal();
+		if (!zoomedScreenshot && screenshotDialog.open) screenshotDialog.close();
+	});
+
+	const KIND_ICON ={ bug: Bug, suggestion: Lightbulb } as const;
+	const KIND_STYLE = {
+		bug: 'border-[var(--destructive)] text-[var(--destructive)]',
+		suggestion: 'border-primary text-primary'
+	} as const;
 	let crashes = $state<ClientError[]>([]);
 	let loading = $state(true);
 	let errors = $state<string[]>([]);
@@ -242,7 +284,7 @@
 		);
 </script>
 
-<h1 class="text-h1 font-semibold">{t('admin.title')}</h1>
+<PageHeading class="text-h1 font-semibold">{t('admin.title')}</PageHeading>
 
 {#if !session.isAdmin}
 	<p class="text-muted-foreground mt-6" data-test-id="admin-denied">{t('admin.denied')}</p>
@@ -273,7 +315,7 @@
 	{/if}
 
 	{#if accounts.some((account) => account.is_demo)}
-		<div class="bg-card mt-6 rounded-xl border p-4">
+		<div class="fl-panel bg-card mt-6 rounded-xl border p-4">
 			<p class="text-label">{t('admin.demoHint')}</p>
 			<Button variant="outline" onclick={resetDemo} data-test-id="reset-demo" class="mt-3">
 				<RotateCcw size={18} aria-hidden="true" />
@@ -459,11 +501,20 @@
 		<EmptyState illustration="inbox" text={t('admin.reportsEmpty')} testId="admin-reports-empty" />
 	{:else}
 		<ul class="mt-6 space-y-3" data-test-id="bug-reports">
-			{#each reports as report (report.id)}
+			{#each sortedReports as report (report.id)}
+				{@const status = STATUS_STYLE[report.status as keyof typeof STATUS_STYLE] ?? STATUS_STYLE.open}
+				{@const StatusIcon = status.icon}
+				{@const KindIcon = KIND_ICON[report.kind as keyof typeof KIND_ICON] ?? Bug}
 				<li>
-					<Card.Root data-test-class="bug-report">
+					<Card.Root data-test-class="bug-report" class="border-s-4 {status.card}">
 						<Card.Content class="space-y-3">
 							<div class="flex flex-wrap items-start justify-between gap-4">
+								<span
+									class="grid size-11 shrink-0 place-items-center rounded-full border-2 {status.badge}"
+									data-test-class="bug-report-icon"
+								>
+									<StatusIcon size={24} aria-hidden="true" />
+								</span>
 								<div class="min-w-0 flex-1 basis-[16rem]">
 									<p class="text-label font-medium" data-test-class="bug-report-number">
 										{t('admin.reportNumber', { number: report.number })}
@@ -472,21 +523,38 @@
 									<p class="text-muted-foreground text-caption mt-1">
 										{report.email ?? '—'} · {report.path ?? '—'} · {formatDate(report.created_at)}
 									</p>
+									{#if report.user_agent}
+										<p class="text-muted-foreground text-caption mt-1 break-all">{report.user_agent}</p>
+									{/if}
 								</div>
 								<div class="flex shrink-0 flex-wrap gap-2">
-									<Badge variant="secondary">{t(`admin.reportKind.${report.kind}`)}</Badge>
-									<Badge variant={report.status === 'open' ? 'secondary' : 'default'}>
+									<Badge
+										variant="outline"
+										class={KIND_STYLE[report.kind as keyof typeof KIND_STYLE] ?? KIND_STYLE.bug}
+									>
+										<KindIcon aria-hidden="true" />
+										{t(`admin.reportKind.${report.kind}`)}
+									</Badge>
+									<Badge variant="outline" class={status.badge}>
+										<StatusIcon aria-hidden="true" />
 										{t(`admin.reportStatus.${report.status}`)}
 									</Badge>
 								</div>
 							</div>
 
 							{#if report.screenshot}
-								<img
-									src={report.screenshot}
-									alt={t('bugReport.screenshotAlt')}
-									class="max-h-64 rounded-lg border"
-								/>
+								<button
+									type="button"
+									onclick={() => (zoomedScreenshot = report.screenshot)}
+									data-test-class="bug-screenshot"
+									class="block cursor-zoom-in"
+								>
+									<img
+										src={report.screenshot}
+										alt={t('bugReport.screenshotAlt')}
+										class="max-h-64 rounded-lg border"
+									/>
+								</button>
 							{/if}
 
 							<div class="flex flex-wrap items-center gap-3">
@@ -613,3 +681,36 @@
 	-->
 	<InstanceSettings onRefused={(message) => refuse([message])} />
 {/if}
+
+<!--
+	The capture at full size: a report is read to find what went wrong, and a thumbnail does not show it.
+	The native dialog brings Escape and focus return; a click on the backdrop closes it too.
+-->
+<dialog
+	bind:this={screenshotDialog}
+	onclose={() => (zoomedScreenshot = null)}
+	onclick={(event) => {
+		if (event.target === screenshotDialog) screenshotDialog?.close();
+	}}
+	class="m-auto max-h-[95svh] max-w-[95vw] rounded-lg bg-transparent p-0 backdrop:bg-black/70"
+	aria-label={t('bugReport.screenshotAlt')}
+	data-test-id="bug-screenshot-dialog"
+>
+	{#if zoomedScreenshot}
+		<div class="relative">
+			<img
+				src={zoomedScreenshot}
+				alt={t('bugReport.screenshotAlt')}
+				class="max-h-[95svh] max-w-[95vw] rounded-lg object-contain"
+			/>
+			<button
+				type="button"
+				onclick={() => screenshotDialog?.close()}
+				aria-label={t('common.close')}
+				class="bg-card text-foreground absolute end-3 top-3 grid size-11 place-items-center rounded-full border"
+			>
+				<X size={22} aria-hidden="true" />
+			</button>
+		</div>
+	{/if}
+</dialog>

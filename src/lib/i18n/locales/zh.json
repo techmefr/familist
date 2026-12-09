@@ -229,6 +229,8 @@
 		"imageFailed": "无法读取这张图片。"
 	},
 	"cards": {
+		"filterHousehold": "家庭",
+		"filterHouseholdAll": "所有家庭",
 		"title": "会员卡",
 		"empty": "未保存会员卡。",
 		"points": "积分",
@@ -1180,6 +1182,8 @@
 		"magnifierBody": "用相机看清太小的标签。",
 		"cardsTitle": "您的会员卡",
 		"cardsBody": "会员卡随时可在收银台出示。",
+		"recipesTitle": "你的食谱",
+		"recipesBody": "一步步烹饪，并把食材加入清单。",
 		"profileTitle": "您的设置",
 		"profileBody": "字号、颜色、语言、与家人共享，都在这里设置。",
 		"next": "下一步",
@@ -2079,10 +2083,10 @@
 	"notifications": {
 		"title": "通知",
 		"permissionTitle": "此设备上的通知",
-		"unsupported": "推送通知适用于 Android 和 iOS 应用。日期提醒在支持的地方继续可用。",
+		"unsupported": "此环境不支持推送通知。应用内通知仍然可用。",
 		"enable": "开启通知",
 		"granted": "此设备已开启通知。",
-		"denied": "通知已被阻止。请打开手机设置，进入应用、Familiste、通知并允许。",
+		"denied": "通知已被阻止。请在浏览器或应用设置中允许通知。",
 		"test": "发送测试通知",
 		"testTitle": "Familiste",
 		"testBody": "一切正常，你会这样收到通知。",
@@ -2120,7 +2124,16 @@
 		"backgroundSwitch": "在后台保持连接",
 		"backgroundHint": "仅限 Android，无需 Google：应用保持自己的连接，并在有新消息和清单变化时通知你。Android 会显示一条常驻通知，耗电略多。若手机将其停止，请将 Familiste 从省电限制中排除。",
 		"backgroundTitle": "Familiste 正在监听",
-		"backgroundBody": "新消息和清单变化会通知你。"
+		"backgroundBody": "新消息和清单变化会通知你。",
+		"center": {
+			"empty": "暂无新通知",
+			"emptyBody": "新的卡片请求和未读对话会显示在这里。",
+			"error": "无法加载卡片请求。",
+			"sent": "已发送 {name} 的共享请求。",
+			"settings": "通知设置",
+			"markRead": "将 {name} 标为已读",
+			"pushFailed": "无法启用通知。请重试或联系管理员。"
+		}
 	},
 	"product": {
 		"title": "扫描商品",
@@ -2152,5 +2165,20 @@
 		"saturatedFat": "其中饱和脂肪",
 		"sugars": "糖",
 		"salt": "盐"
+	},
+	"keyboard": {
+		"title": "键盘快捷键"
+	},
+	"updates": {
+		"available": "更新已就绪",
+		"apply": "立即更新",
+		"body": "新版本已下载。更新将重新加载应用。",
+		"blocked": {
+			"offline": "请重新连接网络以更新。",
+			"editing": "请完成或退出表单后再更新。",
+			"sync": "请等待更改同步完成。",
+			"tabs": "请关闭其他 Familiste 标签页，然后重试。",
+			"error": "无法开始更新，请重试。"
+		}
 	}
 }

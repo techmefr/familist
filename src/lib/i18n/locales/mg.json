@@ -230,6 +230,8 @@
 		"imageFailed": "Tsy voavaky io sary io."
 	},
 	"cards": {
+		"filterHousehold": "Fianakaviana",
+		"filterHouseholdAll": "Ny fianakaviana rehetra",
 		"title": "Karatra",
 		"empty": "Tsy misy karatra voatahiry.",
 		"points": "isa fahatokisana",
@@ -1181,6 +1183,8 @@
 		"magnifierBody": "Hamakiana marika kely loatra, amin'ny fakan-tsary.",
 		"cardsTitle": "Ny karatrao",
 		"cardsBody": "Ny karatra fahatokiana, vonona haseho eo am-pandoavam-bola.",
+		"recipesTitle": "Ny fomba fahandrony anao",
+		"recipesBody": "Mahandroa tsikelikely ary ampio ao amin'ny lisitrao ny akora.",
 		"profileTitle": "Ny safidinao",
 		"profileBody": "Habe soratra, loko, fiteny, fizarana amin'ny fianakaviana: eto no amboarina ny zava-drehetra.",
 		"next": "Manaraka",
@@ -2091,10 +2095,10 @@
 	"notifications": {
 		"title": "Fampandrenesana",
 		"permissionTitle": "Fampandrenesana amin’ity fitaovana ity",
-		"unsupported": "Miasa ao amin’ny app Android sy iOS ny push. Mitohy ny fampahatsiahivana daty izay tohanana.",
+		"unsupported": "Tsy manohana fampandrenesana push ity tontolo ity. Mbola misy ny fampandrenesana ao amin’ny fampiharana.",
 		"enable": "Ampandehano ny fampandrenesana",
 		"granted": "Mandeha ny fampandrenesana amin’ity fitaovana ity.",
-		"denied": "Voasakana ny fampandrenesana. Sokafy ny Fandrindrana > Fampiharana > Familiste > Fampandrenesana ary avelao.",
+		"denied": "Voasakana ny fampandrenesana. Avelao ao amin’ny fikirana navigateur na fampiharana.",
 		"test": "Alefaso fampandrenesana fitsapana",
 		"testTitle": "Familiste",
 		"testBody": "Mandeha. Izany no fomba hampahafantarana anao.",
@@ -2132,7 +2136,16 @@
 		"backgroundSwitch": "Hijanona mifandray any aoriana",
 		"backgroundHint": "Android ihany, tsy misy Google: mitazona ny fifandraisana ny app ary manoro anao ny hafatra sy ny fiovan’ny lisitra. Mampiseho fampandrenesana maharitra ny Android ary mihinana batterie kokoa kely. Raha ajanony ny findainao, esory ny Familiste amin’ny fitsitsiana batterie.",
 		"backgroundTitle": "Familiste mihaino",
-		"backgroundBody": "Ho fantarinao ny hafatra vaovao sy ny fiovan’ny lisitra."
+		"backgroundBody": "Ho fantarinao ny hafatra vaovao sy ny fiovan’ny lisitra.",
+		"center": {
+			"empty": "Tsy misy vaovao",
+			"emptyBody": "Hiseho eto ny fangatahana karatra sy ny resaka mbola tsy novakiana.",
+			"error": "Tsy voaray ny fangatahana karatra.",
+			"sent": "Nalefa ny fangatahana fizarana {name}.",
+			"settings": "Fikirana fampandrenesana",
+			"markRead": "Mariho ho voavaky ny {name}",
+			"pushFailed": "Tsy afaka navitrika ny fampandrenesana. Andramo indray na mifandraisa amin’ny mpitantana."
+		}
 	},
 	"product": {
 		"title": "Hijery vokatra",
@@ -2164,5 +2177,20 @@
 		"saturatedFat": "ao anatin’izany ny menaka matevina",
 		"sugars": "Siramamy",
 		"salt": "Sira"
+	},
+	"keyboard": {
+		"title": "Hitsin-dalana amin’ny kitendry"
+	},
+	"updates": {
+		"available": "Vonona ny fanavaozana",
+		"apply": "Havaozy izao",
+		"body": "Efa voasintona ny kinova vaovao. Hamerina hampiditra ny rindranasa ny fanavaozana.",
+		"blocked": {
+			"offline": "Mifandraisa amin’ny tambajotra mba hanavao.",
+			"editing": "Fenoy na avelao ny taratasy alohan’ny fanavaozana.",
+			"sync": "Andraso ny fampifanarahana ny fanovanao.",
+			"tabs": "Akatony ny kiheba Familiste hafa, dia andramo indray.",
+			"error": "Tsy afaka nanomboka ny fanavaozana. Andramo indray."
+		}
 	}
 }

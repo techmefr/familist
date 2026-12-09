@@ -230,6 +230,8 @@
 		"imageFailed": "That image could not be read."
 	},
 	"cards": {
+		"filterHousehold": "Household",
+		"filterHouseholdAll": "All households",
 		"title": "Cards",
 		"empty": "No cards saved.",
 		"points": "loyalty points",
@@ -1201,6 +1203,8 @@
 		"magnifierBody": "Read a label that is too small, using the camera.",
 		"cardsTitle": "Your cards",
 		"cardsBody": "Loyalty cards, ready to show at the till.",
+		"recipesTitle": "Your recipes",
+		"recipesBody": "Cook step by step and add the ingredients to your lists.",
 		"profileTitle": "Your settings",
 		"profileBody": "Text size, colours, language, sharing with your family: it is all set here.",
 		"next": "Next",
@@ -2111,10 +2115,10 @@
 	"notifications": {
 		"title": "Notifications",
 		"permissionTitle": "Notifications on this device",
-		"unsupported": "Push notifications work in the Android and iOS apps. Date reminders keep working where they are supported.",
+		"unsupported": "Push notifications are not supported here. The in-app notification center remains available.",
 		"enable": "Turn on notifications",
 		"granted": "Notifications are on for this device.",
-		"denied": "Notifications are blocked. Open your phone’s Settings, then Apps, Familiste, Notifications, and allow them.",
+		"denied": "Notifications are blocked. Allow them in your browser or app settings.",
 		"test": "Send a test notification",
 		"testTitle": "Familiste",
 		"testBody": "It works. You will be notified like this.",
@@ -2152,7 +2156,16 @@
 		"backgroundSwitch": "Stay connected in the background",
 		"backgroundHint": "Android only, no Google: the app keeps its own connection open and notifies you of new messages and list changes. Android shows one permanent notice and this uses a little more battery. If your phone stops it, exclude Familiste from battery saving.",
 		"backgroundTitle": "Familiste is listening",
-		"backgroundBody": "New messages and list changes will notify you."
+		"backgroundBody": "New messages and list changes will notify you.",
+		"center": {
+			"empty": "Nothing new",
+			"emptyBody": "New card requests and unread conversations will appear here.",
+			"error": "Could not load card requests.",
+			"sent": "Share request sent for {name}.",
+			"settings": "Notification settings",
+			"markRead": "Mark {name} as read",
+			"pushFailed": "Notifications could not be enabled. Try again or contact your administrator."
+		}
 	},
 	"product": {
 		"title": "Scan a product",
@@ -2184,5 +2197,20 @@
 		"saturatedFat": "Saturated fat",
 		"sugars": "Sugars",
 		"salt": "Salt"
+	},
+	"keyboard": {
+		"title": "Keyboard shortcuts"
+	},
+	"updates": {
+		"available": "An update is ready",
+		"apply": "Update now",
+		"body": "The new version is downloaded. Updating reloads the app.",
+		"blocked": {
+			"offline": "Reconnect to update.",
+			"editing": "Finish or leave the form before updating.",
+			"sync": "Wait for your changes to sync.",
+			"tabs": "Close the other Familiste tabs, then try again.",
+			"error": "The update could not start. Try again."
+		}
 	}
 }

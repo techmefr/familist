@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Settings2 as PageIcon } from '@lucide/svelte';
+	import PageHeading from '$components/app/PageHeading.svelte';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { session } from '$stores/session.svelte';
@@ -41,6 +43,8 @@
 
 	let permission = $state<PushPermission>('unsupported');
 	let testSent = $state<boolean | null>(null);
+	let deliveryReady = $state(false);
+	let registering = $state(false);
 
 	let ntfyTopic = $state('');
 	let ntfyStatus = $state<'saved' | 'removed' | 'invalid' | 'failed' | null>(null);
@@ -48,6 +52,11 @@
 	onMount(async () => {
 		permission = await pushPermission();
 		const id = session.user?.id;
+		if (permission === 'granted' && id) {
+			registering = true;
+			deliveryReady = await registerPush(id, path => void goto(path), key => t(`notifications.channels.${key}`));
+			registering = false;
+		}
 		if (id) ntfyTopic = await loadNtfyTopic(id);
 	});
 
@@ -82,11 +91,13 @@
 	}
 
 	async function enable() {
+		registering = true;
 		permission = await requestPushPermission();
 		const id = session.user?.id;
 		if (permission === 'granted' && id) {
-			await registerPush(id, path => void goto(path), key => t(`notifications.channels.${key}`));
+			deliveryReady = await registerPush(id, path => void goto(path), key => t(`notifications.channels.${key}`));
 		}
+		registering = false;
 	}
 
 	async function test() {
@@ -103,7 +114,7 @@
 	<title>{t(category.title)} — {t('app.name')}</title>
 </svelte:head>
 
-<h1 class="text-h1 font-semibold">{t(category.title)}</h1>
+<PageHeading icon={PageIcon} class="text-h1 font-semibold">{t(category.title)}</PageHeading>
 
 <Card.Root class="mt-6">
 	<Card.Content class="fl-divided">
@@ -150,6 +161,11 @@
 				<p class="text-muted-foreground text-label mt-1" data-test-id="notifications-unsupported">
 					{t('notifications.unsupported')}
 				</p>
+			{:else if registering}
+				<p role="status">{t('common.loading')}</p>
+			{:else if permission === 'granted' && !deliveryReady}
+				<p role="alert" data-test-id="notifications-registration-error">{t('notifications.center.pushFailed')}</p>
+				<Button variant="outline" onclick={enable}>{t('sync.retryNow')}</Button>
 			{:else if permission === 'granted'}
 				<p class="text-label mt-1" data-test-id="notifications-granted">{t('notifications.granted')}</p>
 				<Button variant="outline" onclick={test} class="mt-3" data-test-id="notifications-test">

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { CreditCard as PageIcon } from '@lucide/svelte';
+	import PageHero from '$components/app/PageHero.svelte';
 	import { flip } from 'svelte/animate';
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
@@ -176,6 +178,8 @@
 	let barHeight = $state(0);
 	let scopeFilter = $state<'all' | 'own' | 'shared'>('all');
 	let brandFilter = $state('');
+	/** Empty keeps every household: the default, so no card is ever left out of sight. */
+	let householdFilter = $state('');
 
 	/** Every enseigne actually carried by a card today, cumulated across own and shared cards alike. */
 	const cardBrands = $derived(
@@ -188,6 +192,7 @@
 		data.cards.filter((card) => {
 			if (scopeFilter === 'own' && !data.isOwnCard(card)) return false;
 			if (scopeFilter === 'shared' && data.isOwnCard(card)) return false;
+			if (householdFilter && card.householdId !== householdFilter) return false;
 			if (brandFilter && card.brand.trim() !== brandFilter) return false;
 
 			const query = searchQuery.trim().toLowerCase();
@@ -198,13 +203,14 @@
 	);
 
 	const filtersActive = $derived(
-		scopeFilter !== 'all' || brandFilter !== '' || searchQuery.trim() !== ''
+		scopeFilter !== 'all' || brandFilter !== '' || householdFilter !== '' || searchQuery.trim() !== ''
 	);
-	const activeFilterCount = $derived((scopeFilter !== 'all' ? 1 : 0) + (brandFilter !== '' ? 1 : 0));
+	const activeFilterCount = $derived((scopeFilter !== 'all' ? 1 : 0) + (brandFilter !== '' ? 1 : 0) + (householdFilter !== '' ? 1 : 0));
 
 	function resetFilters() {
 		scopeFilter = 'all';
 		brandFilter = '';
+		householdFilter = '';
 	}
 
 	function openFilters() {
@@ -348,7 +354,7 @@
 	<title>{t('cards.title')} — {t('app.name')}</title>
 </svelte:head>
 
-<h1 class="text-h1 font-semibold">{t('cards.title')}</h1>
+<PageHero icon={PageIcon} title={t('cards.title')} items={[{ label: t('nav.cards'), value: data.cards.length }]} />
 
 {#if !data.ready}
 	<p class="text-muted-foreground mt-6">{t('common.loading')}</p>
@@ -392,6 +398,7 @@
 						<LoyaltyCardFace
 							{card}
 							shopName={data.shops.find((shop) => shop.id === card.shopId)?.name}
+							householdName={data.circles.length > 1 ? data.circleName(card.householdId) : undefined}
 							shareCount={acceptedShareCount(data.cardShares, card.id)}
 							actions={own}
 						/>
@@ -427,7 +434,7 @@
 		<form
 			onsubmit={submit}
 			transition:slide={{ duration: motionMs(DURATION.enter), easing: cubicOut }}
-			class="bg-card mt-6 space-y-4 rounded-xl border p-4"
+			class="fl-panel bg-card mt-6 space-y-4 rounded-xl border p-4"
 			data-test-id="card-form"
 		>
 			<!--
@@ -755,7 +762,7 @@
 	aria-labelledby="cards-filter-title"
 	data-test-id="cards-filter-sheet"
 >
-	<div class="bg-card relative rounded-t-2xl border p-4 md:rounded-2xl">
+	<div class="fl-panel bg-card relative rounded-t-2xl border p-4 md:rounded-2xl">
 		<h2 id="cards-filter-title" class="text-h2 pe-12 font-semibold">{t('cards.filterTitle')}</h2>
 
 		<fieldset class="mt-4">
@@ -781,6 +788,25 @@
 				{/each}
 			</div>
 		</fieldset>
+
+		{#if data.circles.length > 1}
+			<div class="mt-4">
+				<Label for="cards-filter-household">{t('cards.filterHousehold')}</Label>
+				<IconField icon={Users}>
+					<select
+						id="cards-filter-household"
+						bind:value={householdFilter}
+						data-test-id="cards-filter-household"
+						class="border-input bg-background min-h-[max(2.75rem,44px)] w-full rounded-md border"
+					>
+						<option value="">{t('cards.filterHouseholdAll')}</option>
+						{#each data.circles as circle (circle.id)}
+							<option value={circle.id}>{circle.name}</option>
+						{/each}
+					</select>
+				</IconField>
+			</div>
+		{/if}
 
 		<div class="mt-4">
 			<Label for="cards-filter-brand">{t('cards.filterBrand')}</Label>

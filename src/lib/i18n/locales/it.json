@@ -230,6 +230,8 @@
 		"imageFailed": "Impossibile leggere questa immagine."
 	},
 	"cards": {
+		"filterHousehold": "Nucleo",
+		"filterHouseholdAll": "Tutti i nuclei",
 		"title": "Carte",
 		"empty": "Nessuna carta salvata.",
 		"points": "punti fedeltà",
@@ -1188,6 +1190,8 @@
 		"magnifierBody": "Per leggere un'etichetta troppo piccola, con la fotocamera.",
 		"cardsTitle": "Le sue carte",
 		"cardsBody": "Le carte fedeltà, pronte da mostrare alla cassa.",
+		"recipesTitle": "Le tue ricette",
+		"recipesBody": "Cucina passo dopo passo e aggiungi gli ingredienti alle tue liste.",
 		"profileTitle": "Le sue impostazioni",
 		"profileBody": "Dimensione del testo, colori, lingua, condivisione con i propri cari: si regola tutto qui.",
 		"next": "Avanti",
@@ -2098,10 +2102,10 @@
 	"notifications": {
 		"title": "Notifiche",
 		"permissionTitle": "Notifiche su questo dispositivo",
-		"unsupported": "Le notifiche push funzionano nelle app Android e iOS. I promemoria di data continuano dove supportati.",
+		"unsupported": "Questo ambiente non supporta le notifiche push. Le notifiche nell’app restano disponibili.",
 		"enable": "Attiva le notifiche",
 		"granted": "Le notifiche sono attive su questo dispositivo.",
-		"denied": "Le notifiche sono bloccate. Apri Impostazioni del telefono, poi App, Familiste, Notifiche, e consentile.",
+		"denied": "Le notifiche sono bloccate. Consentile nelle impostazioni del browser o dell’app.",
 		"test": "Invia una notifica di prova",
 		"testTitle": "Familiste",
 		"testBody": "Funziona. Sarai avvisato così.",
@@ -2139,7 +2143,16 @@
 		"backgroundSwitch": "Restare connessi in background",
 		"backgroundHint": "Solo Android, senza Google: l’app mantiene la propria connessione aperta e ti avvisa di messaggi e modifiche alle liste. Android mostra un avviso permanente e consuma un po’ più di batteria. Se il telefono la ferma, escludi Familiste dal risparmio energetico.",
 		"backgroundTitle": "Familiste è in ascolto",
-		"backgroundBody": "Verrai avvisato di nuovi messaggi e modifiche alle liste."
+		"backgroundBody": "Verrai avvisato di nuovi messaggi e modifiche alle liste.",
+		"center": {
+			"empty": "Niente di nuovo",
+			"emptyBody": "Qui appariranno le richieste di carte e le conversazioni non lette.",
+			"error": "Impossibile caricare le richieste di carte.",
+			"sent": "Richiesta di condivisione inviata per {name}.",
+			"settings": "Impostazioni notifiche",
+			"markRead": "Segna {name} come letto",
+			"pushFailed": "Impossibile attivare le notifiche. Riprova o contatta l’amministratore."
+		}
 	},
 	"product": {
 		"title": "Scansiona un prodotto",
@@ -2171,5 +2184,20 @@
 		"saturatedFat": "di cui acidi grassi saturi",
 		"sugars": "Zuccheri",
 		"salt": "Sale"
+	},
+	"keyboard": {
+		"title": "Scorciatoie da tastiera"
+	},
+	"updates": {
+		"available": "Un aggiornamento è pronto",
+		"apply": "Aggiorna ora",
+		"body": "La nuova versione è scaricata. L’aggiornamento ricarica l’app.",
+		"blocked": {
+			"offline": "Riconnettiti per aggiornare.",
+			"editing": "Completa o lascia il modulo prima di aggiornare.",
+			"sync": "Attendi la sincronizzazione delle modifiche.",
+			"tabs": "Chiudi le altre schede di Familiste e riprova.",
+			"error": "Impossibile avviare l’aggiornamento. Riprova."
+		}
 	}
 }

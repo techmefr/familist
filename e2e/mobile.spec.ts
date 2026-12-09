@@ -62,7 +62,7 @@ async function chooseHand(page: Page, main: 'left' | 'right') {
 	await expect(page.locator('html')).toHaveAttribute('data-hand', main);
 }
 
-test('sur téléphone, la navigation est une barre en bas et non une colonne', async ({
+test('sur téléphone, la navigation est une barre en bas et non une colonne', { tag: '@critical' }, async ({
 	signedInPage: page
 }) => {
 	await page.goto('/');
@@ -124,7 +124,7 @@ test('la loupe rend sa place au bouton de création quand on la quitte', async (
 	await expect(page.getByTestId('nav-create')).toBeVisible();
 });
 
-test('glisser une ligne du doigt la coche, sans passer par son bouton', async ({
+test('glisser une ligne du doigt la coche, sans passer par son bouton', { tag: '@critical' }, async ({
 	signedInPage: page
 }) => {
 	const name = `Tactile ${Date.now()}`;
@@ -155,4 +155,14 @@ test('glisser une ligne du doigt la coche, sans passer par son bouton', async ({
 	await swipe(page, row, 160);
 
 	await expect(row.locator('[data-test-class="item-check"]')).toBeChecked({ timeout: 15_000 });
+});
+
+test('le profil du header donne acces a la deconnexion', { tag: '@critical' }, async ({ signedInPage: page }) => {
+	const link = page.getByTestId('header-profile');
+	await expect(link).toHaveAttribute('href', '/profile');
+	await link.click();
+	await expect(page).toHaveURL(/\/profile$/);
+	await expect(page.locator('dialog[open][data-test-id="action-sheet"]')).toHaveCount(0);
+	await expect(page.getByTestId('profile-sign-out')).toBeVisible();
+	await expect(page.getByTestId('profile-sign-out')).toBeEnabled();
 });

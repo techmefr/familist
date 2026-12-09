@@ -18,18 +18,20 @@
 	let {
 		card,
 		shopName,
+		householdName,
 		shareCount = 0,
 		actions = false
 	}: {
 		card: Pick<LoyaltyCard, 'name' | 'brand' | 'tint'>;
 		shopName?: string;
+		householdName?: string;
 		shareCount?: number;
 		actions?: boolean;
 	} = $props();
 </script>
 
 <article
-	class="relative flex h-full min-h-[7.5rem] flex-col gap-3 rounded-lg p-4 text-white shadow-fl-2 {actions
+	class="fl-loyalty-face relative flex h-full min-h-[7.5rem] flex-col gap-3 rounded-lg p-4 text-white shadow-fl-2 {actions
 		? 'pb-14'
 		: ''}"
 	style="background: {tintForWhiteText(themedTint(card.tint || DEFAULT_TINT, settings.themeId))}"
@@ -55,6 +57,9 @@
 		<h2 class="text-product font-semibold hyphens-auto wrap-anywhere">{card.name}</h2>
 		{#if shopName}
 			<p class="text-caption text-white/80">{shopName}</p>
+		{/if}
+		{#if householdName}
+			<p class="text-caption text-white/70" data-test-class="card-household">{householdName}</p>
 		{/if}
 	</div>
 </article>

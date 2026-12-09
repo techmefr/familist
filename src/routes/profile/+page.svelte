@@ -1,4 +1,8 @@
 <script lang="ts">
+	import { Settings2 as PageIcon } from '@lucide/svelte';
+	import PageHero from '$components/app/PageHero.svelte';
+	import { Button } from '$components/ui/button';
+	import { LogOut } from '@lucide/svelte';
 	import type { Component } from 'svelte';
 	import { settings, FONT_PRESETS, FONT_SCALE_PRESETS } from '$stores/settings.svelte';
 	import { t } from '$i18n/index.svelte';
@@ -16,6 +20,7 @@
 	import IconField from '$components/app/IconField.svelte';
 	import SettingsRow from '$components/app/SettingsRow.svelte';
 	import InstallEntry from '$components/app/InstallEntry.svelte';
+	import TutorialEntry from '$components/app/TutorialEntry.svelte';
 	import {
 		ALargeSmall,
 		Bell,
@@ -70,7 +75,17 @@
 	<title>{t('profile.title')} — {t('app.name')}</title>
 </svelte:head>
 
-<h1 class="text-h1 font-semibold">{t('profile.title')}</h1>
+<PageHero icon={PageIcon} title={t('profile.title')} description={readingSummary} />
+<div class="fl-profile-session">
+	<p>{t('profile.signedInAs', { email: session.user?.email ?? '' })}</p>
+	<Button onclick={() => session.signOut()} data-test-id="profile-sign-out">
+		<LogOut size={20} aria-hidden="true" />
+		{t('auth.signOut')}
+	</Button>
+</div>
+
+<InstallEntry />
+<TutorialEntry />
 
 <!--
 	Text size and font sit above everything, search included: the people who need them cannot read the rest
@@ -86,7 +101,7 @@
 	/>
 </Card.Root>
 
-<div role="search" class="mt-6">
+<div role="search" class="fl-settings-search mt-6">
 	<Label for="settings-search">{t('profile.search')}</Label>
 	<IconField icon={Search}>
 		<Input
@@ -122,8 +137,8 @@
 		</p>
 	{/if}
 {:else}
-	<Card.Root class="mt-4 gap-0 py-0">
-		<ul class="divide-border divide-y" data-test-id="profile-categories">
+	<Card.Root class="fl-settings-directory mt-6 gap-0 py-0">
+		<ul class="fl-settings-grid" data-test-id="profile-categories">
 			{#each categories as category (category.id)}
 				<li>
 					<SettingsRow
@@ -142,5 +157,3 @@
 <p class="sr-only" role="status">
 	{searching && matches.length === 0 ? t('profile.searchEmpty', { query: query.trim() }) : ''}
 </p>
-
-<InstallEntry />

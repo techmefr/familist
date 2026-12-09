@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { Capacitor } from '@capacitor/core';
 import { googleClientIds, supabase } from '$db/supabase';
 import { nativeFlowFor } from '$domain/native-sign-in';
