@@ -16,6 +16,7 @@ concurrency:
 jobs:
   deploy:
     if: >-
+      vars.SUPABASE_FUNCTIONS_PROJECT_REF != '' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_repository.full_name == github.repository
